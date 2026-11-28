@@ -1,0 +1,9 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX on: <http://stl.mie.utoronto.ca/mie353#>
+SELECT DISTINCT ?firstName ?lastName WHERE {
+  ?s a on:Student ; on:hasFirstName ?firstName ; on:hasLastName ?lastName .
+  MINUS {
+    ?p a on:Professor ; on:hasFirstName "Kelsey"^^xsd:string ; on:hasLastName "Lewis"^^xsd:string .
+    ?p ^on:taughtBy/^on:recordOffering/on:recordStudent ?s .
+  }
+} ORDER BY ?firstName ?lastName

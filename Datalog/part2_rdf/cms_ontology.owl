@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#TranscriptEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A grade-bearing student/offering association; preserves the relationship between student, offering and grade.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#hasFirstName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Stores given names for all persons.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#affiliatedWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:comment>Links professor to home university.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#University">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>An institution with its own ID and country.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#gradCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment>Preserves the original numeric category, including 2.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A learner identified by student ID.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#grade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment>Stores numeric marks for comparison.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#studentId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Student"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the student identifier.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#Course">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A catalog course identified by university and code.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#universityId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the institution identifier.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#offeringYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment>Stores the delivery year, not the curricular year.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#Professor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>An instructor with an office and university.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#recordOffering">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:comment>Connects each grade record to its exact offering.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#hasEmail">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Stores contact addresses for both subclasses.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Stores the country as supplied.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#professorId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the professor identifier.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#universityName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Identifies the institution by name.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Shared identity for students and professors.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#hasLastName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Stores family names for all persons.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#recordStudent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Student"/>
+    <rdfs:comment>Connects each grade record to its student.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#office">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the office location.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#courseCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the catalog code; not globally unique.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#taughtBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+    <rdfs:comment>Connects a delivery to its actual instructor.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#courseTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Stores course title for retrieval.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#offeringId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Preserves the offering identifier.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#offeringCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    <rdfs:comment>Connects a delivery to its exact catalog course.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#offeringUniversity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:comment>Preserves the institution recorded for the offering.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#courseUniversity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    <rdfs:comment>Links each catalog course to its university.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353#Offering">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A scheduled delivery of one catalog course by a professor in a year.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://stl.mie.utoronto.ca/mie353">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+</rdf:RDF>

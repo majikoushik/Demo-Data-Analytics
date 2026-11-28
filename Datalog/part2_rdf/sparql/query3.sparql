@@ -1,0 +1,8 @@
+PREFIX on: <http://stl.mie.utoronto.ca/mie353#>
+SELECT DISTINCT ?firstName ?lastName WHERE {
+  { SELECT ?p WHERE {
+      ?p a on:Professor .
+      ?o a on:Offering ; on:taughtBy ?p ; on:offeringCourse ?c .
+    } GROUP BY ?p HAVING(COUNT(DISTINCT ?c) >= 2) }
+  ?p on:hasFirstName ?firstName ; on:hasLastName ?lastName .
+} ORDER BY ?firstName ?lastName

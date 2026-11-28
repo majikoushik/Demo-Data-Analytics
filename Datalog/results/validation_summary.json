@@ -1,0 +1,52 @@
+{
+  "source_rows": {
+    "universities": 4,
+    "students": 100,
+    "professors": 122,
+    "courses": 91,
+    "offerings": 162,
+    "transcript": 742
+  },
+  "ontology_triples": 105,
+  "mapped_triples": 5760,
+  "class_counts": {
+    "University": 4,
+    "Student": 100,
+    "Professor": 122,
+    "Course": 90,
+    "Offering": 162,
+    "TranscriptEntry": 742
+  },
+  "part1_counts": {
+    "1": 8,
+    "2": 1,
+    "3": 3,
+    "4": 3,
+    "5": 2
+  },
+  "sparql_counts": {
+    "1": 1,
+    "2": 17,
+    "3": 49,
+    "4": 10,
+    "5": 95,
+    "6": 0,
+    "7": 217
+  },
+  "datalog_counts": {
+    "1": 1,
+    "3": 49,
+    "4": 10,
+    "5": 95,
+    "6": 0,
+    "7": 217
+  },
+  "rule_counts": {
+    "passed": 60,
+    "failed": 3,
+    "requires": 33,
+    "missingPrereq": 55,
+    "canTake": 25
+  },
+  "native_engines": "Not run: clingo, Morph-KGC and owlrl unavailable; package installation blocked."
+}

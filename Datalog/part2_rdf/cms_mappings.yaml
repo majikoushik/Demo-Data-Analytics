@@ -1,0 +1,161 @@
+# Every source column is represented; links preserve foreign keys.
+prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  ex: http://example.com#
+  "on": http://stl.mie.utoronto.ca/mie353#
+mappings:
+  universities:
+    sources:
+    - - universities.csv~csv
+    s: ex:university_$(universityId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:University
+        type: iri
+    - p: on:universityId
+      o:
+        value: $(universityId)
+        datatype: xsd:string
+    - p: on:universityName
+      o:
+        value: $(universityName)
+        datatype: xsd:string
+    - p: on:country
+      o:
+        value: $(country)
+        datatype: xsd:string
+  students:
+    sources:
+    - - students.csv~csv
+    s: ex:student_$(studentId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:Student
+        type: iri
+    - p: on:studentId
+      o:
+        value: $(studentId)
+        datatype: xsd:string
+    - p: on:hasFirstName
+      o:
+        value: $(firstName)
+        datatype: xsd:string
+    - p: on:hasLastName
+      o:
+        value: $(lastName)
+        datatype: xsd:string
+    - p: on:hasEmail
+      o:
+        value: $(email)
+        datatype: xsd:string
+  professors:
+    sources:
+    - - professors.csv~csv
+    s: ex:professor_$(profId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:Professor
+        type: iri
+    - p: on:professorId
+      o:
+        value: $(profId)
+        datatype: xsd:string
+    - p: on:hasFirstName
+      o:
+        value: $(firstName)
+        datatype: xsd:string
+    - p: on:hasLastName
+      o:
+        value: $(lastName)
+        datatype: xsd:string
+    - p: on:hasEmail
+      o:
+        value: $(email)
+        datatype: xsd:string
+    - p: on:office
+      o:
+        value: $(office)
+        datatype: xsd:string
+    - p: on:affiliatedWith
+      o:
+        value: ex:university_$(universityId)
+        type: iri
+  courses:
+    sources:
+    - - courses.csv~csv
+    s: ex:course_$(universityId)_$(courseId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:Course
+        type: iri
+    - p: on:courseCode
+      o:
+        value: $(courseId)
+        datatype: xsd:string
+    - p: on:courseTitle
+      o:
+        value: $(courseName)
+        datatype: xsd:string
+    - p: on:gradCourse
+      o:
+        value: $(gradCourse)
+        datatype: xsd:integer
+    - p: on:courseUniversity
+      o:
+        value: ex:university_$(universityId)
+        type: iri
+  offerings:
+    sources:
+    - - offerings.csv~csv
+    s: ex:offering_$(offeringId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:Offering
+        type: iri
+    - p: on:offeringId
+      o:
+        value: $(offeringId)
+        datatype: xsd:string
+    - p: on:offeringYear
+      o:
+        value: $(year)
+        datatype: xsd:integer
+    - p: on:offeringUniversity
+      o:
+        value: ex:university_$(universityId)
+        type: iri
+    - p: on:offeringCourse
+      o:
+        value: ex:course_$(universityId)_$(courseId)
+        type: iri
+    - p: on:taughtBy
+      o:
+        value: ex:professor_$(professorId)
+        type: iri
+  transcript:
+    sources:
+    - - transcript.csv~csv
+    s: ex:record_$(studentId)_$(offeringId)
+    po:
+    - p: rdf:type
+      o:
+        value: on:TranscriptEntry
+        type: iri
+    - p: on:recordStudent
+      o:
+        value: ex:student_$(studentId)
+        type: iri
+    - p: on:recordOffering
+      o:
+        value: ex:offering_$(offeringId)
+        type: iri
+    - p: on:grade
+      o:
+        value: $(grade)
+        datatype: xsd:integer

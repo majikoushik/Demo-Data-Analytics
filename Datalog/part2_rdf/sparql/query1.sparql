@@ -1,0 +1,8 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX on: <http://stl.mie.utoronto.ca/mie353#>
+SELECT (MAX(?grade) AS ?highestGrade) WHERE {
+  ?u a on:University ; on:universityName "University of Toronto"^^xsd:string .
+  ?c a on:Course ; on:courseUniversity ?u ; on:courseCode "mie444"^^xsd:string .
+  ?o a on:Offering ; on:offeringCourse ?c .
+  ?r a on:TranscriptEntry ; on:recordOffering ?o ; on:grade ?grade .
+}

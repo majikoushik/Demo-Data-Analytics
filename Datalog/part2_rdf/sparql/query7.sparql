@@ -1,0 +1,7 @@
+PREFIX on: <http://stl.mie.utoronto.ca/mie353#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?firstName ?lastName ?email WHERE {
+  ?p rdf:type/rdfs:subClassOf* on:Person ;
+     on:hasFirstName ?firstName ; on:hasLastName ?lastName ; on:hasEmail ?email .
+} ORDER BY ?firstName ?lastName ?email
